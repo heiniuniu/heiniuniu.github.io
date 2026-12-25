@@ -1,1 +1,24 @@
-theme: jekyll-theme-minimal
+title: heiniuniu
+description: 记录技术探索、编程笔记和生活碎片。
+url: "https://heiniuniu.github.io"
+baseurl: ""
+github_username: heiniuniu
+lang: zh-CN
+timezone: Asia/Shanghai
+permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      cover: terminal
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

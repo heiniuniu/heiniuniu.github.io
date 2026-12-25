@@ -1,0 +1,19 @@
+---
+layout: default
+title: 关于
+nav: about
+permalink: /about/
+description: 关于 heiniuniu 的个人博客与这座像素夜城。
+---
+<div class="page container">
+  <h1>{% include icon.html name="about" %}关于这里</h1>
+  <div class="prose">
+    <p>你好，我是 <a href="https://github.com/{{ site.github_username }}">{{ site.github_username }}</a>。这里用来存放编程笔记、做小工具时的发现，偶尔也写写生活。</p>
+    <img class="night" src="{{ '/assets/images/night.png' | relative_url }}" alt="一只猫坐在屋顶上，望向薄荷绿色的月亮和灯火闪烁的城市。">
+    <h2>屋顶上的猫</h2>
+    <p>首页这座城市只有 364 × 220 个像素。楼房和月亮由 Canvas 画出，星光与猫尾巴会动。如果你在系统中选择了减少动态效果，城市会安静下来。</p>
+    <h2>找到一篇文章</h2>
+    <p>可以按<a href="{{ '/tags/' | relative_url }}">标签</a>浏览，或按 <kbd>⌘ K</kbd> / <kbd>Ctrl K</kbd> 搜索。喜欢用阅读器的话，可以<a href="{{ '/feed.xml' | relative_url }}">订阅 RSS</a>。</p>
+    <p>这个博客由 Jekyll 生成，托管在 GitHub Pages。你可以直接查看<a href="https://github.com/{{ site.github_username }}/{{ site.github_username }}.github.io">博客源码</a>。</p>
+  </div>
+</div>

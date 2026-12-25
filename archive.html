@@ -1,0 +1,15 @@
+---
+layout: default
+title: 文章归档
+nav: archive
+permalink: /archive/
+---
+<div class="page container">
+  <h1>{% include icon.html name="archive" %}文章归档</h1>
+  <p class="lede">共 {{ site.posts.size }} 篇文章，按发布时间倒序排列。</p>
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+    <h2 class="year">{{ year.name }}</h2>
+    {% include list.html posts=year.items %}
+  {% endfor %}
+</div>

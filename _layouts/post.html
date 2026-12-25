@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="page container post">
+  <a class="back" href="{{ '/archive/' | relative_url }}">{% include icon.html name="arrow" %}文章归档</a>
+  <h1>{{ page.title | escape }}</h1>
+  <div class="meta">
+    <time datetime="{{ page.date | date_to_xmlschema }}">{% include icon.html name="calendar" %}{{ page.date | date: "%Y-%m-%d" }}</time>
+    {% for tag in page.tags %}
+      <a href="{{ '/tags/' | relative_url }}#tag-{{ tag | url_encode | replace: '+', '%20' }}"># {{ tag | escape }}</a>
+    {% endfor %}
+  </div>
+  <div class="prose">{{ content }}</div>
+  <div class="neighbors">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>← 上一篇</small>{{ page.previous.title | escape }}</a>{% endif %}
+    {% if page.next %}<a class="next" href="{{ page.next.url | relative_url }}"><small>下一篇 →</small>{{ page.next.title | escape }}</a>{% endif %}
+  </div>
+</article>
+<template id="copy">{% include icon.html name="copy" %}</template>

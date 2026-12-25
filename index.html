@@ -1,0 +1,43 @@
+---
+layout: default
+nav: home
+---
+<div class="hero">
+  <div class="container intro">
+    <div class="sky">
+      <canvas id="skyline" width="364" height="220" aria-hidden="true"></canvas>
+    </div>
+    <div class="hello">
+      <div class="prompt"><span aria-hidden="true">&gt;</span> Hello, World!</div>
+      <h1><span class="sr-only">{{ site.title }}</span>{% include wordmark.svg %}<span class="cursor"></span></h1>
+      <p>{{ site.description }}</p>
+      <div class="buttons">
+        <a class="button primary" href="#posts">{% include icon.html name="book" %}浏览文章</a>
+        <a class="button" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">{% include icon.html name="github" %}GitHub{% include icon.html name="up-right" %}</a>
+      </div>
+    </div>
+  </div>
+</div>
+<section id="posts" class="container">
+  <div class="section-head">
+    <h2>{% include icon.html name="terminal" %}最新文章</h2>
+    <a class="more" href="{{ '/archive/' | relative_url }}">查看全部 {% include icon.html name="arrow" %}</a>
+  </div>
+  <div class="cards">
+    {% for post in site.posts limit:6 %}
+      <article class="card">
+        <a href="{{ post.url | relative_url }}">
+          <div class="cover"><img src="{{ post.cover | prepend: '/assets/images/' | append: '.png' | relative_url }}" alt="" width="240" height="120"></div>
+          <div class="card-copy">
+            <div class="meta">
+              <time datetime="{{ post.date | date_to_xmlschema }}">{% include icon.html name="calendar" %}{{ post.date | date: "%Y-%m-%d" }}</time>
+              {% if post.tags.first %}<span class="badge {{ post.cover | escape }}"># {{ post.tags.first | escape }}</span>{% endif %}
+            </div>
+            <h3>{{ post.title | escape }}</h3>
+            <p>{{ post.description | escape }}</p>
+          </div>
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+</section>
